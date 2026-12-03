@@ -52,3 +52,5 @@ body.web .m-live-text:empty::before { content: "말을 시작하면 여기에 �
 .m-warn-card { border-color: #f0c27a; background: #fff6e6; color: #6b4a12; }
 .m-backup { margin-top: 4px; }
 .file-btn { display: inline-flex; align-items: center; cursor: pointer; }
+body.web .grip { width: 26px; margin-left: -8px; color: rgba(74, 52, 38, 0.4); }
+body.web .order-reset { font-size: 13px; }

@@ -366,6 +366,8 @@
       t.setAttribute('aria-selected', String(state.settings.filter === f));
       t.innerHTML = `${names[f]}<span class="n">${counts[f]}</span>`;
     });
+    const reset = $('btn-reset-order');
+    if (reset) reset.hidden = !isManualOrder();
   }
 
   // PC 앱: 붙인 메모 목록을 알려 주면 바탕화면 스티커 창을 열고/닫고/고친다
@@ -423,6 +425,15 @@
     el.className = 'note' + (n.done ? ' done' : '') + (n.pinned && !n.done ? ' pinned' : '');
     el.style.setProperty('--note-bg', color.bg);
     el.dataset.id = n.id;
+
+    // ⋮⋮ 손잡이를 잡고 끌어서 순서 바꾸기 (고정한 것끼리, 나머지끼리)
+    el.dataset.group = n.pinned && !n.done ? 'top' : 'rest';
+    const grip = document.createElement('span');
+    grip.className = 'grip';
+    grip.title = '끌어서 순서 바꾸기';
+    grip.setAttribute('aria-hidden', 'true');
+    grip.innerHTML = '<svg viewBox="0 0 10 16" width="9" height="15"><circle cx="2.5" cy="3" r="1.4"/><circle cx="7.5" cy="3" r="1.4"/><circle cx="2.5" cy="8" r="1.4"/><circle cx="7.5" cy="8" r="1.4"/><circle cx="2.5" cy="13" r="1.4"/><circle cx="7.5" cy="13" r="1.4"/></svg>';
+    grip.addEventListener('pointerdown', (e) => startDrag(e, el, grip));
 
     // ⭐ 중요한 할 일을 맨 위에 고정
     const star = document.createElement('button');
@@ -483,12 +494,108 @@
         else if (choice === 'copy') { window.api.copy(n.text); say('글을 복사했어요!'); }
         else if (choice === 'delete') removeNote(n.id);
       });
-      el.append(check, body, star, stick, del);
+      el.append(grip, check, body, star, stick, del);
     } else {
-      el.append(check, body, star, del);
+      el.append(grip, check, body, star, del);
     }
     return el;
   }
+
+  // ── 끌어서 순서 바꾸기 (마우스·터치 둘 다) ──
+  // 끄는 동안은 화면의 카드만 옮기고, 놓으면 그 순서를 메모 목록에 적어 둔다.
+  // 고정한 메모와 나머지 메모는 서로 넘어가지 않는다 (고정은 언제나 맨 위).
+  let drag = null;
+  function scrollerOf(node) {
+    for (let p = node.parentElement; p; p = p.parentElement) {
+      const oy = getComputedStyle(p).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && p.scrollHeight > p.clientHeight) return p;
+    }
+    return document.scrollingElement;
+  }
+  function startDrag(e, el, grip) {
+    if (drag || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    e.preventDefault();
+    try { grip.setPointerCapture(e.pointerId); } catch {}
+    const before = [...list.querySelectorAll('.note')].map((x) => x.dataset.id).join(',');
+    drag = { el, grip, pid: e.pointerId, id: el.dataset.id, group: el.dataset.group, y: e.clientY, before, scroller: scrollerOf(list), raf: 0 };
+    el.classList.add('dragging');
+    document.body.classList.add('dragging-note');
+    // 카드가 목록 안에서 자리를 옮기면 포인터 캡처가 풀릴 수 있어서, 움직임은 창 전체에서 받는다
+    window.addEventListener('pointermove', onDragMove);
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+    const tick = () => {
+      if (!drag) return;
+      // 화면 위·아래 끝에 가까우면 저절로 스크롤
+      const s = drag.scroller;
+      const top = s === document.scrollingElement ? 0 : s.getBoundingClientRect().top;
+      const bottom = s === document.scrollingElement ? window.innerHeight : s.getBoundingClientRect().bottom;
+      const edge = 48;
+      let dy = 0;
+      if (drag.y < top + edge) dy = -Math.ceil((top + edge - drag.y) / 6);
+      else if (drag.y > bottom - edge) dy = Math.ceil((drag.y - (bottom - edge)) / 6);
+      if (dy) { s.scrollTop += dy; placeDragged(); }
+      drag.raf = requestAnimationFrame(tick);
+    };
+    drag.raf = requestAnimationFrame(tick);
+  }
+  function onDragMove(e) {
+    if (!drag || e.pointerId !== drag.pid) return;
+    drag.y = e.clientY;
+    placeDragged();
+  }
+  // 손가락(마우스) 위치가 같은 묶음의 이웃 카드 가운데를 넘으면 그 앞/뒤로 옮긴다
+  function placeDragged() {
+    const { el, group, y } = drag;
+    const mates = [...list.querySelectorAll(`.note[data-group="${group}"]`)].filter((x) => x !== el);
+    if (!mates.length) return;
+    let target = null;
+    for (const m of mates) {
+      const r = m.getBoundingClientRect();
+      if (y < r.top + r.height / 2) { target = m; break; }
+    }
+    if (target) { if (el.nextElementSibling !== target) list.insertBefore(el, target); }
+    else {
+      const last = mates[mates.length - 1];
+      if (last.nextElementSibling !== el) last.after(el);
+    }
+  }
+  function endDrag(e) {
+    if (!drag || (e && e.pointerId !== drag.pid)) return;
+    const { el, id, before, raf } = drag;
+    cancelAnimationFrame(raf);
+    window.removeEventListener('pointermove', onDragMove);
+    window.removeEventListener('pointerup', endDrag);
+    window.removeEventListener('pointercancel', endDrag);
+    el.classList.remove('dragging');
+    document.body.classList.remove('dragging-note');
+    drag = null;
+    const order = [...list.querySelectorAll('.note')].map((x) => x.dataset.id);
+    if (order.join(',') === before) return; // 제자리
+    // 보이는 메모들이 차지하던 자리에, 화면에서 정한 순서대로 다시 넣는다 (안 보이는 메모 자리는 그대로)
+    const pos = new Map(state.notes.map((n, i) => [n.id, i]));
+    const slots = order.map((x) => pos.get(x)).filter((i) => i != null).sort((a, b) => a - b);
+    const moved = order.map((x) => state.notes[pos.get(x)]).filter(Boolean);
+    slots.forEach((slot, k) => { state.notes[slot] = moved[k]; });
+    lockList(300);
+    render();
+    flashNote(id);
+    scheduleSave();
+    act('hop', 600);
+    say(pick(['순서를 바꿔 뒀어요!', '여기로 옮겼어요!', '볼주머니 정리 완료!']));
+  }
+
+  // 손으로 바꾼 순서를 처음처럼 "최근에 넣은 순"으로 되돌리기
+  const isManualOrder = () => state.notes.some((n, i) => i > 0 && (state.notes[i - 1].createdAt || 0) < (n.createdAt || 0));
+  function resetOrder() {
+    state.notes.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    lockList(300);
+    render();
+    scheduleSave();
+    act('wiggle', 500);
+    say('넣은 순서대로 다시 정리했어요 (⭐ 고정은 그대로)');
+  }
+  $('btn-reset-order')?.addEventListener('click', resetOrder);
 
   function togglePinned(id) {
     const n = state.notes.find((x) => x.id === id);

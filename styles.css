@@ -700,3 +700,20 @@ button:disabled { cursor: default; }
 .note.moved { animation: note-moved 0.9s ease-out; }
 @keyframes note-moved { 0% { transform: scale(1.03); filter: brightness(1.08); box-shadow: 0 0 0 3px #f2b01e; } 100% { transform: none; } }
 .note button { touch-action: manipulation; }
+
+/* ⋮⋮ 끌어서 순서 바꾸기 */
+.grip {
+  flex: none; align-self: stretch; display: grid; place-items: center;
+  width: 14px; margin: -4px -4px -4px -6px; color: rgba(74, 52, 38, 0.3);
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.grip svg { fill: currentColor; }
+.note:hover .grip { color: rgba(74, 52, 38, 0.55); }
+.note.dragging { box-shadow: 0 8px 22px rgba(74, 52, 38, 0.28); transform: scale(1.02); position: relative; z-index: 5; opacity: 0.96; animation: none; }
+.note.dragging .grip { cursor: grabbing; color: var(--accent-strong); }
+body.dragging-note, body.dragging-note * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
+.order-reset {
+  border: 0; background: transparent; color: var(--accent-strong);
+  font-size: 11.5px; font-weight: 700; padding: 4px 4px; margin-left: auto; white-space: nowrap;
+}
+.order-reset:not([hidden]) + .search { margin-left: 4px; }
