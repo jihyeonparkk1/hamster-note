@@ -46,7 +46,7 @@ body {
   flex-direction: column;
 }
 
-button { font: inherit; color: inherit; cursor: var(--paw-on); }
+button { font: inherit; color: inherit; cursor: var(--cursor-paw-on); }
 
 /* ── 제목 줄 (창 끌기) ── */
 .titlebar {
@@ -256,7 +256,7 @@ button { font: inherit; color: inherit; cursor: var(--paw-on); }
 
 /* 옷장: 다음 꾸미기 안내, 모두 벗기 */
 .closet-title { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
-.closet-off { margin-left: auto; border: none; background: none; color: var(--accent-strong); font-size: 11.5px; font-weight: 700; cursor: var(--paw-on); }
+.closet-off { margin-left: auto; border: none; background: none; color: var(--accent-strong); font-size: 11.5px; font-weight: 700; cursor: var(--cursor-paw-on); }
 .closet-item .slot { font-size: 9.5px; color: var(--muted); font-weight: 500; }
 
 /* ── 돌보기 ── */
@@ -607,8 +607,8 @@ button { font: inherit; color: inherit; cursor: var(--paw-on); }
   border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: 700;
 }
 .tiny-btn.ghost { background: transparent; color: var(--accent-strong); margin-left: auto; }
-.tiny-btn:disabled { opacity: 0.5; cursor: var(--paw); }
-button:disabled { cursor: var(--paw); }
+.tiny-btn:disabled { opacity: 0.5; cursor: var(--cursor-paw); }
+button:disabled { cursor: var(--cursor-paw); }
 
 .m-opt { display: flex; align-items: center; gap: 6px; font-size: 12.5px; margin-bottom: 8px; }
 .add-btn.wide { width: 100%; padding: 10px; font-size: 14px; }
@@ -651,7 +651,7 @@ button:disabled { cursor: var(--paw); }
 .badge { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 6px; font-size: 10.5px; font-weight: 700; vertical-align: 1px; }
 .badge.basic { background: var(--titlebar); color: var(--muted); }
 .badge.ai { background: #eadcff; color: #4b2d7a; }
-.m-advanced summary { cursor: var(--paw-on); font-weight: 700; font-size: 13px; }
+.m-advanced summary { cursor: var(--cursor-paw-on); font-weight: 700; font-size: 13px; }
 .m-advanced .m-hint { margin: 8px 0; }
 .m-sec { margin-top: 12px; }
 .m-sec-title { display: flex; align-items: center; font-weight: 700; font-size: 12.5px; color: var(--accent-strong); margin-bottom: 4px; }
@@ -668,7 +668,7 @@ button:disabled { cursor: var(--paw); }
 .m-empty { color: var(--muted); font-size: 12px; }
 .m-actions-row { margin-top: 12px; display: flex; gap: 6px; }
 .m-raw { margin-top: 10px; font-size: 12px; }
-.m-raw summary { cursor: var(--paw-on); color: var(--muted); }
+.m-raw summary { cursor: var(--cursor-paw-on); color: var(--muted); }
 .m-raw-text { margin-top: 6px; white-space: pre-wrap; line-height: 1.55; max-height: 220px; overflow-y: auto; }
 
 .m-history { flex: none; }
@@ -705,13 +705,13 @@ button:disabled { cursor: var(--paw); }
 .grip {
   flex: none; align-self: stretch; display: grid; place-items: center;
   width: 14px; margin: -4px -4px -4px -6px; color: rgba(74, 52, 38, 0.3);
-  cursor: var(--paw-on); touch-action: none; user-select: none; -webkit-user-select: none;
+  cursor: var(--cursor-paw-on); touch-action: none; user-select: none; -webkit-user-select: none;
 }
 .grip svg { fill: currentColor; }
 .note:hover .grip { color: rgba(74, 52, 38, 0.55); }
 .note.dragging { box-shadow: 0 8px 22px rgba(74, 52, 38, 0.28); transform: scale(1.02); position: relative; z-index: 5; opacity: 0.96; animation: none; }
-.note.dragging .grip { cursor: var(--paw-on); color: var(--accent-strong); }
-body.dragging-note, body.dragging-note * { cursor: var(--paw-on) !important; user-select: none !important; -webkit-user-select: none !important; }
+.note.dragging .grip { cursor: var(--cursor-paw-on); color: var(--accent-strong); }
+body.dragging-note, body.dragging-note * { cursor: var(--cursor-paw-on) !important; user-select: none !important; -webkit-user-select: none !important; }
 .order-reset {
   border: 0; background: transparent; color: var(--accent-strong);
   font-size: 11.5px; font-weight: 700; padding: 4px 4px; margin-left: auto; white-space: nowrap;
@@ -720,10 +720,10 @@ body.dragging-note, body.dragging-note * { cursor: var(--paw-on) !important; use
 
 /* 🐾 고양이 발바닥 마우스 포인터 (평소: 크림색, 누를 수 있는 곳: 분홍) */
 :root {
-  --paw: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cg%20transform%3D%22rotate(-14%2014%2015)%22%3E%3Cg%20fill%3D%22%235a3d2b%22%20stroke%3D%22%235a3d2b%22%20stroke-width%3D%222.6%22%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%2217.6%22%20rx%3D%228.6%22%20ry%3D%227.2%22%20%2F%3E%3Cellipse%20cx%3D%227.4%22%20cy%3D%2211.2%22%20rx%3D%223.5%22%20ry%3D%223.7%22%20%2F%3E%3Cellipse%20cx%3D%2211.6%22%20cy%3D%227.6%22%20rx%3D%223.5%22%20ry%3D%223.8%22%20%2F%3E%3Cellipse%20cx%3D%2216.4%22%20cy%3D%227.6%22%20rx%3D%223.5%22%20ry%3D%223.8%22%20%2F%3E%3Cellipse%20cx%3D%2220.6%22%20cy%3D%2211.2%22%20rx%3D%223.5%22%20ry%3D%223.7%22%20%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23fff7ef%22%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%2217.6%22%20rx%3D%228.6%22%20ry%3D%227.2%22%20%2F%3E%3Cellipse%20cx%3D%227.4%22%20cy%3D%2211.2%22%20rx%3D%223.5%22%20ry%3D%223.7%22%20%2F%3E%3Cellipse%20cx%3D%2211.6%22%20cy%3D%227.6%22%20rx%3D%223.5%22%20ry%3D%223.8%22%20%2F%3E%3Cellipse%20cx%3D%2216.4%22%20cy%3D%227.6%22%20rx%3D%223.5%22%20ry%3D%223.8%22%20%2F%3E%3Cellipse%20cx%3D%2220.6%22%20cy%3D%2211.2%22%20rx%3D%223.5%22%20ry%3D%223.7%22%20%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M9.4%2018.6C9.4%2015.6%2011.6%2013.6%2014%2013.6S18.6%2015.6%2018.6%2018.6C18.6%2020.6%2017.4%2021.6%2016.2%2021.2C15.4%2020.9%2014.9%2021.5%2014%2021.5S12.6%2020.9%2011.8%2021.2C10.6%2021.6%209.4%2020.6%209.4%2018.6Z%22%20fill%3D%22%23ffb3c6%22%2F%3E%3Cellipse%20cx%3D%227.4%22%20cy%3D%2211.7%22%20rx%3D%221.9%22%20ry%3D%222.1%22%20fill%3D%22%23ffb3c6%22%2F%3E%3Cellipse%20cx%3D%2211.6%22%20cy%3D%228.1%22%20rx%3D%221.9%22%20ry%3D%222.1%22%20fill%3D%22%23ffb3c6%22%2F%3E%3Cellipse%20cx%3D%2216.4%22%20cy%3D%228.1%22%20rx%3D%221.9%22%20ry%3D%222.1%22%20fill%3D%22%23ffb3c6%22%2F%3E%3Cellipse%20cx%3D%2220.6%22%20cy%3D%2211.7%22%20rx%3D%221.9%22%20ry%3D%222.1%22%20fill%3D%22%23ffb3c6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 7 5, auto;
-  --paw-on: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cg%20transform%3D%22rotate(-14%2014%2015)%22%3E%3Cg%20fill%3D%22%235a3d2b%22%20stroke%3D%22%235a3d2b%22%20stroke-width%3D%222.6%22%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%2217.6%22%20rx%3D%228.6%22%20ry%3D%227.2%22%20%2F%3E%3Cellipse%20cx%3D%227.4%22%20cy%3D%2211.2%22%20rx%3D%223.5%22%20ry%3D%223.7%22%20%2F%3E%3Cellipse%20cx%3D%2211.6%22%20cy%3D%227.6%22%20rx%3D%223.5%22%20ry%3D%223.8%22%20%2F%3E%3Cellipse%20cx%3D%2216.4%22%20cy%3D%227.6%22%20rx%3D%223.5%22%20ry%3D%223.8%22%20%2F%3E%3Cellipse%20cx%3D%2220.6%22%20cy%3D%2211.2%22%20rx%3D%223.5%22%20ry%3D%223.7%22%20%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23ffe1e9%22%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%2217.6%22%20rx%3D%228.6%22%20ry%3D%227.2%22%20%2F%3E%3Cellipse%20cx%3D%227.4%22%20cy%3D%2211.2%22%20rx%3D%223.5%22%20ry%3D%223.7%22%20%2F%3E%3Cellipse%20cx%3D%2211.6%22%20cy%3D%227.6%22%20rx%3D%223.5%22%20ry%3D%223.8%22%20%2F%3E%3Cellipse%20cx%3D%2216.4%22%20cy%3D%227.6%22%20rx%3D%223.5%22%20ry%3D%223.8%22%20%2F%3E%3Cellipse%20cx%3D%2220.6%22%20cy%3D%2211.2%22%20rx%3D%223.5%22%20ry%3D%223.7%22%20%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M9.4%2018.6C9.4%2015.6%2011.6%2013.6%2014%2013.6S18.6%2015.6%2018.6%2018.6C18.6%2020.6%2017.4%2021.6%2016.2%2021.2C15.4%2020.9%2014.9%2021.5%2014%2021.5S12.6%2020.9%2011.8%2021.2C10.6%2021.6%209.4%2020.6%209.4%2018.6Z%22%20fill%3D%22%23ff7fa3%22%2F%3E%3Cellipse%20cx%3D%227.4%22%20cy%3D%2211.7%22%20rx%3D%221.9%22%20ry%3D%222.1%22%20fill%3D%22%23ff7fa3%22%2F%3E%3Cellipse%20cx%3D%2211.6%22%20cy%3D%228.1%22%20rx%3D%221.9%22%20ry%3D%222.1%22%20fill%3D%22%23ff7fa3%22%2F%3E%3Cellipse%20cx%3D%2216.4%22%20cy%3D%228.1%22%20rx%3D%221.9%22%20ry%3D%222.1%22%20fill%3D%22%23ff7fa3%22%2F%3E%3Cellipse%20cx%3D%2220.6%22%20cy%3D%2211.7%22%20rx%3D%221.9%22%20ry%3D%222.1%22%20fill%3D%22%23ff7fa3%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 7 5, pointer;
+  --cursor-paw: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cg%20transform%3D%22rotate(-14%2014%2015)%22%3E%3Cg%20fill%3D%22%235a3d2b%22%20stroke%3D%22%235a3d2b%22%20stroke-width%3D%222.6%22%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%2217.6%22%20rx%3D%228.6%22%20ry%3D%227.2%22%20%2F%3E%3Cellipse%20cx%3D%227.4%22%20cy%3D%2211.2%22%20rx%3D%223.5%22%20ry%3D%223.7%22%20%2F%3E%3Cellipse%20cx%3D%2211.6%22%20cy%3D%227.6%22%20rx%3D%223.5%22%20ry%3D%223.8%22%20%2F%3E%3Cellipse%20cx%3D%2216.4%22%20cy%3D%227.6%22%20rx%3D%223.5%22%20ry%3D%223.8%22%20%2F%3E%3Cellipse%20cx%3D%2220.6%22%20cy%3D%2211.2%22%20rx%3D%223.5%22%20ry%3D%223.7%22%20%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23fff7ef%22%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%2217.6%22%20rx%3D%228.6%22%20ry%3D%227.2%22%20%2F%3E%3Cellipse%20cx%3D%227.4%22%20cy%3D%2211.2%22%20rx%3D%223.5%22%20ry%3D%223.7%22%20%2F%3E%3Cellipse%20cx%3D%2211.6%22%20cy%3D%227.6%22%20rx%3D%223.5%22%20ry%3D%223.8%22%20%2F%3E%3Cellipse%20cx%3D%2216.4%22%20cy%3D%227.6%22%20rx%3D%223.5%22%20ry%3D%223.8%22%20%2F%3E%3Cellipse%20cx%3D%2220.6%22%20cy%3D%2211.2%22%20rx%3D%223.5%22%20ry%3D%223.7%22%20%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M9.4%2018.6C9.4%2015.6%2011.6%2013.6%2014%2013.6S18.6%2015.6%2018.6%2018.6C18.6%2020.6%2017.4%2021.6%2016.2%2021.2C15.4%2020.9%2014.9%2021.5%2014%2021.5S12.6%2020.9%2011.8%2021.2C10.6%2021.6%209.4%2020.6%209.4%2018.6Z%22%20fill%3D%22%23ffb3c6%22%2F%3E%3Cellipse%20cx%3D%227.4%22%20cy%3D%2211.7%22%20rx%3D%221.9%22%20ry%3D%222.1%22%20fill%3D%22%23ffb3c6%22%2F%3E%3Cellipse%20cx%3D%2211.6%22%20cy%3D%228.1%22%20rx%3D%221.9%22%20ry%3D%222.1%22%20fill%3D%22%23ffb3c6%22%2F%3E%3Cellipse%20cx%3D%2216.4%22%20cy%3D%228.1%22%20rx%3D%221.9%22%20ry%3D%222.1%22%20fill%3D%22%23ffb3c6%22%2F%3E%3Cellipse%20cx%3D%2220.6%22%20cy%3D%2211.7%22%20rx%3D%221.9%22%20ry%3D%222.1%22%20fill%3D%22%23ffb3c6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 7 5, auto;
+  --cursor-paw-on: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cg%20transform%3D%22rotate(-14%2014%2015)%22%3E%3Cg%20fill%3D%22%235a3d2b%22%20stroke%3D%22%235a3d2b%22%20stroke-width%3D%222.6%22%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%2217.6%22%20rx%3D%228.6%22%20ry%3D%227.2%22%20%2F%3E%3Cellipse%20cx%3D%227.4%22%20cy%3D%2211.2%22%20rx%3D%223.5%22%20ry%3D%223.7%22%20%2F%3E%3Cellipse%20cx%3D%2211.6%22%20cy%3D%227.6%22%20rx%3D%223.5%22%20ry%3D%223.8%22%20%2F%3E%3Cellipse%20cx%3D%2216.4%22%20cy%3D%227.6%22%20rx%3D%223.5%22%20ry%3D%223.8%22%20%2F%3E%3Cellipse%20cx%3D%2220.6%22%20cy%3D%2211.2%22%20rx%3D%223.5%22%20ry%3D%223.7%22%20%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23ffe1e9%22%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%2217.6%22%20rx%3D%228.6%22%20ry%3D%227.2%22%20%2F%3E%3Cellipse%20cx%3D%227.4%22%20cy%3D%2211.2%22%20rx%3D%223.5%22%20ry%3D%223.7%22%20%2F%3E%3Cellipse%20cx%3D%2211.6%22%20cy%3D%227.6%22%20rx%3D%223.5%22%20ry%3D%223.8%22%20%2F%3E%3Cellipse%20cx%3D%2216.4%22%20cy%3D%227.6%22%20rx%3D%223.5%22%20ry%3D%223.8%22%20%2F%3E%3Cellipse%20cx%3D%2220.6%22%20cy%3D%2211.2%22%20rx%3D%223.5%22%20ry%3D%223.7%22%20%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M9.4%2018.6C9.4%2015.6%2011.6%2013.6%2014%2013.6S18.6%2015.6%2018.6%2018.6C18.6%2020.6%2017.4%2021.6%2016.2%2021.2C15.4%2020.9%2014.9%2021.5%2014%2021.5S12.6%2020.9%2011.8%2021.2C10.6%2021.6%209.4%2020.6%209.4%2018.6Z%22%20fill%3D%22%23ff7fa3%22%2F%3E%3Cellipse%20cx%3D%227.4%22%20cy%3D%2211.7%22%20rx%3D%221.9%22%20ry%3D%222.1%22%20fill%3D%22%23ff7fa3%22%2F%3E%3Cellipse%20cx%3D%2211.6%22%20cy%3D%228.1%22%20rx%3D%221.9%22%20ry%3D%222.1%22%20fill%3D%22%23ff7fa3%22%2F%3E%3Cellipse%20cx%3D%2216.4%22%20cy%3D%228.1%22%20rx%3D%221.9%22%20ry%3D%222.1%22%20fill%3D%22%23ff7fa3%22%2F%3E%3Cellipse%20cx%3D%2220.6%22%20cy%3D%2211.7%22%20rx%3D%221.9%22%20ry%3D%222.1%22%20fill%3D%22%23ff7fa3%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 7 5, pointer;
 }
-html { cursor: var(--paw); }
-button, summary, label, select, a, [role="tab"], .hamster-btn, .grip { cursor: var(--paw-on); }
+html { cursor: var(--cursor-paw); }
+button, summary, label, select, a, [role="tab"], .hamster-btn, .grip { cursor: var(--cursor-paw-on); }
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), textarea, [contenteditable="true"] { cursor: text; }
-button:disabled { cursor: var(--paw); }
+button:disabled { cursor: var(--cursor-paw); }
