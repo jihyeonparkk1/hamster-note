@@ -3,15 +3,7 @@
   'use strict';
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const PAW =
-    '<svg viewBox="0 0 28 28" width="100%" height="100%" aria-hidden="true">' +
-    '<g fill="#fff7ef" stroke="#5a3d2b" stroke-width="1.5">' +
-    '<path d="M14 13.2c-4.3 0-7.6 3.3-7.6 6.6 0 2.4 2 3.6 4 3.6 1.4 0 2.4-.7 3.6-.7s2.2.7 3.6.7c2 0 4-1.2 4-3.6 0-3.3-3.3-6.6-7.6-6.6z"/>' +
-    '<ellipse cx="6.4" cy="11.6" rx="2.7" ry="3.3"/><ellipse cx="10.9" cy="6.9" rx="2.7" ry="3.5"/>' +
-    '<ellipse cx="17.1" cy="6.9" rx="2.7" ry="3.5"/><ellipse cx="21.6" cy="11.6" rx="2.7" ry="3.3"/></g>' +
-    '<g fill="#ff8fae"><ellipse cx="14" cy="18.9" rx="3.6" ry="2.4"/>' +
-    '<ellipse cx="6.4" cy="12" rx="1.2" ry="1.5"/><ellipse cx="10.9" cy="7.3" rx="1.2" ry="1.6"/>' +
-    '<ellipse cx="17.1" cy="7.3" rx="1.2" ry="1.6"/><ellipse cx="21.6" cy="12" rx="1.2" ry="1.5"/></g></svg>';
+  const PAW = "<svg width=\"100%\" height=\"100%\" aria-hidden=\"true\" viewBox=\"0 0 28 28\"><g transform=\"rotate(0 14 15)\"><g fill=\"#5a3d2b\" stroke=\"#5a3d2b\" stroke-width=\"2.6\"><ellipse cx=\"14\" cy=\"17.6\" rx=\"8.6\" ry=\"7.2\" /><ellipse cx=\"7.4\" cy=\"11.2\" rx=\"3.5\" ry=\"3.7\" /><ellipse cx=\"11.6\" cy=\"7.6\" rx=\"3.5\" ry=\"3.8\" /><ellipse cx=\"16.4\" cy=\"7.6\" rx=\"3.5\" ry=\"3.8\" /><ellipse cx=\"20.6\" cy=\"11.2\" rx=\"3.5\" ry=\"3.7\" /></g><g fill=\"#fff7ef\"><ellipse cx=\"14\" cy=\"17.6\" rx=\"8.6\" ry=\"7.2\" /><ellipse cx=\"7.4\" cy=\"11.2\" rx=\"3.5\" ry=\"3.7\" /><ellipse cx=\"11.6\" cy=\"7.6\" rx=\"3.5\" ry=\"3.8\" /><ellipse cx=\"16.4\" cy=\"7.6\" rx=\"3.5\" ry=\"3.8\" /><ellipse cx=\"20.6\" cy=\"11.2\" rx=\"3.5\" ry=\"3.7\" /></g><path d=\"M9.4 18.6C9.4 15.6 11.6 13.6 14 13.6S18.6 15.6 18.6 18.6C18.6 20.6 17.4 21.6 16.2 21.2C15.4 20.9 14.9 21.5 14 21.5S12.6 20.9 11.8 21.2C10.6 21.6 9.4 20.6 9.4 18.6Z\" fill=\"#ff8fae\"/><ellipse cx=\"7.4\" cy=\"11.7\" rx=\"1.9\" ry=\"2.1\" fill=\"#ff8fae\"/><ellipse cx=\"11.6\" cy=\"8.1\" rx=\"1.9\" ry=\"2.1\" fill=\"#ff8fae\"/><ellipse cx=\"16.4\" cy=\"8.1\" rx=\"1.9\" ry=\"2.1\" fill=\"#ff8fae\"/><ellipse cx=\"20.6\" cy=\"11.7\" rx=\"1.9\" ry=\"2.1\" fill=\"#ff8fae\"/></g></svg>";
 
   let live = 0;
   function stamp(x, y) {
