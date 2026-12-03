@@ -54,3 +54,19 @@ body.web .m-live-text:empty::before { content: "말을 시작하면 여기에 �
 .file-btn { display: inline-flex; align-items: center; cursor: pointer; }
 body.web .grip { width: 26px; margin-left: -8px; color: rgba(74, 52, 38, 0.4); }
 body.web .order-reset { font-size: 13px; }
+
+/* 🐾 터치하면 발바닥 꾹 */
+.paw-tap {
+  position: fixed; width: 46px; height: 46px; margin: -30px 0 0 -23px;
+  pointer-events: none; z-index: 9999;
+  transform: rotate(var(--tilt, 0deg));
+  animation: paw-press 0.9s cubic-bezier(.3, .8, .4, 1) forwards;
+  filter: drop-shadow(0 2px 3px rgba(74, 52, 38, 0.25));
+}
+@keyframes paw-press {
+  0% { opacity: 0; transform: rotate(var(--tilt, 0deg)) translateY(-10px) scale(1.35); }
+  22% { opacity: 1; transform: rotate(var(--tilt, 0deg)) translateY(0) scale(0.86, 0.8); }
+  38% { transform: rotate(var(--tilt, 0deg)) scale(1.04); }
+  55% { opacity: 1; transform: rotate(var(--tilt, 0deg)) scale(1); }
+  100% { opacity: 0; transform: rotate(var(--tilt, 0deg)) scale(0.95); }
+}
